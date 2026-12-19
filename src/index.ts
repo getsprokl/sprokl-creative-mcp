@@ -10,7 +10,7 @@ async function main() {
         `${SERVER_NAME} v${SERVER_VERSION} — Local-first MCP server for ecommerce video ad planning`,
         '',
         'Usage:',
-        '  npx -y sprokl-creative-mcp          Start MCP server over stdio (for Claude Desktop, Cursor, Codex, etc.)',
+        '  npx -y sprokl-creative-mcp          Start MCP server over stdio (for Claude Desktop, Grok Build, Codex, etc.)',
         '  npx -y -p sprokl-creative-mcp sprokl-creative --help   Run standalone CLI commands',
         '',
         'Docs & setup guides: https://getsprokl.com/mcp',

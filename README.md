@@ -1,7 +1,7 @@
 # Sprokl Creative MCP (`sprokl-creative-mcp`)
 
 > **Local-first, open-source MCP server & CLI for ecommerce video ad planning.**  
-> Draft briefs, marketing angles, 3-second hooks, beat-by-beat scripts, creative variation matrices, and Meta/TikTok compliance checks directly inside **Claude Desktop, Cursor, Claude Code, Codex, or any MCP client**—with **zero API keys and zero credit spend**.
+> Draft briefs, marketing angles, 3-second hooks, beat-by-beat scripts, creative variation matrices, and Meta/TikTok compliance checks directly inside **Claude Desktop, Grok Build, Claude Code, Codex, or any MCP client**—with **zero API keys and zero credit spend**.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
@@ -39,17 +39,18 @@ Add the following configuration to your MCP client. No environment variables or 
 }
 ```
 
-### Cursor (`.cursor/mcp.json`)
+### Grok Build (CLI / `~/.grok/config.toml`, also compatible with `.cursor/mcp.json`)
 
-```json
-{
-  "mcpServers": {
-    "sprokl-creative": {
-      "command": "npx",
-      "args": ["-y", "sprokl-creative-mcp"]
-    }
-  }
-}
+```bash
+grok mcp add sprokl-creative -- npx -y sprokl-creative-mcp
+```
+
+Or add to `~/.grok/config.toml`:
+
+```toml
+[mcp_servers.sprokl-creative]
+command = "npx"
+args = ["-y", "sprokl-creative-mcp"]
 ```
 
 ### Claude Code
@@ -112,7 +113,7 @@ npx -y -p sprokl-creative-mcp sprokl-creative review --script "100% guaranteed o
 
 ---
 
-## Example Prompts to Try in Claude or Cursor
+## Example Prompts to Try in Claude or Grok Build
 
 1. *"Use sprokl-creative to build an ad brief, 3 contrasting angles, and 6 TikTok hooks for a $38 40oz insulated tumbler that fits standard car cup holders."*
 2. *"Write a 22-second UGC script using the Skeptic Confession hook, then run `review_ad_compliance` for Meta and TikTok."*
