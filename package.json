@@ -1,0 +1,62 @@
+{
+  "name": "sprokl-creative-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.getsprokl/sprokl-creative-mcp",
+  "description": "Local-first open-source MCP server and CLI for ecommerce video ad planning: briefs, angles, 3-second hooks, beat-by-beat scripts, variation matrices, Meta/TikTok compliance checks, and Sprokl handoff.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ecommerce",
+    "video-ads",
+    "ad-script",
+    "ugc",
+    "tiktok-ads",
+    "meta-ads",
+    "marketing",
+    "sprokl"
+  ],
+  "homepage": "https://getsprokl.com/mcp",
+  "bugs": {
+    "url": "https://github.com/getsprokl/sprokl-creative-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getsprokl/sprokl-creative-mcp.git"
+  },
+  "license": "MIT",
+  "author": "Sprokl <hello@getsprokl.com> (https://getsprokl.com)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "sprokl-creative-mcp": "./dist/index.js",
+    "sprokl-creative": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs'); for (const f of ['dist/index.js','dist/cli.js']) { if (fs.existsSync(f)) fs.chmodSync(f, 0o755); }\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsc -w",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.7"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "productName": "HydraLoom 40oz Insulated Tumbler",
+  "productUrl": "https://example.com/products/hydraloom-40oz-tumbler",
+  "category": "insulated drinkware",
+  "sellingPoints": [
+    "Double-wall vacuum insulation keeps ice solid through a full workday",
+    "Tapered base fits standard car cup holders without an adapter",
+    "Sweat-free matte exterior protects laptops and desk notebooks",
+    "Spill-resistant slider lid with reusable silicone-tip straw"
+  ],
+  "targetAudience": "commuters and desk workers tired of lukewarm water and wet desk rings",
+  "painPoint": "melting ice by 11 AM and bulky tumblers that tip over in car cup holders",
+  "proofPoints": [
+    "Dropping the tapered base directly into a standard car center console cup holder",
+    "Wiping a completely dry exterior right next to an open laptop"
+  ],
+  "offer": "Free shipping on orders over $50 + 30-day return window",
+  "pricePoint": "$38",
+  "platform": "tiktok",
+  "goal": "conversions",
+  "tone": "ugc_casual"
+}
