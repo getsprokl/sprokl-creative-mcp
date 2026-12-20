@@ -1,0 +1,1017 @@
+{
+  "author": "Sprokl",
+  "description": "Local-first open-source MCP server and CLI for ecommerce video ad planning: briefs, angles, 3-second hooks, beat-by-beat scripts, variation matrices, Meta/TikTok compliance checks, and Sprokl handoff.",
+  "homepage": "https://getsprokl.com/mcp",
+  "identifier": "getsprokl-sprokl-creative-mcp",
+  "name": "sprokl-creative-mcp",
+  "prompts": [
+    {
+      "name": "plan-tiktok-ad-campaign",
+      "description": "End-to-end prompt workflow to plan brief, angles, hooks, compliance-checked script, variation matrix, and Sprokl handoff.",
+      "arguments": [
+        {
+          "name": "productName",
+          "description": "Concise product name.",
+          "required": true
+        },
+        {
+          "name": "sellingPoints",
+          "description": "Comma-separated verified selling points.",
+          "required": true
+        },
+        {
+          "name": "targetAudience",
+          "description": "Target buyer segment.",
+          "required": true
+        },
+        {
+          "name": "platform",
+          "description": "Optional platform (default: tiktok).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "audit-and-fix-ad-script",
+      "description": "Review an existing ecommerce ad script for Meta/TikTok compliance triggers and generate safer rewrites + stronger hooks.",
+      "arguments": [
+        {
+          "name": "scriptText",
+          "description": "Draft script text to audit.",
+          "required": true
+        },
+        {
+          "name": "category",
+          "description": "Product vertical (e.g., skincare, supplements, home).",
+          "required": false
+        },
+        {
+          "name": "platform",
+          "description": "Target ad networks (default: meta and tiktok).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "prepare-ad-clone-brief",
+      "description": "Adapt a winning reference ad structure around your own product truth and package it for Sprokl Ad Clone.",
+      "arguments": [
+        {
+          "name": "productName",
+          "description": "Your product name.",
+          "required": true
+        },
+        {
+          "name": "sellingPoints",
+          "description": "Verified product selling points.",
+          "required": true
+        },
+        {
+          "name": "referenceNotes",
+          "description": "Notes about the reference video pacing or beat structure.",
+          "required": true
+        },
+        {
+          "name": "targetAudience",
+          "description": "Optional target buyer segment.",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "sprokl-workflow-guide",
+      "uri": "sprokl://guides/workflow",
+      "description": "How Sprokl Creative MCP connects local ad planning to Sprokl video and product image production.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "name": "paid-social-compliance-cheatsheet",
+      "uri": "sprokl://guides/compliance-cheatsheet",
+      "description": "Quick pre-flight checklist for Meta, TikTok, and YouTube ecommerce ad copy compliance.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ecommerce",
+    "video-ads",
+    "ad-script",
+    "ugc",
+    "tiktok-ads",
+    "meta-ads",
+    "marketing",
+    "sprokl"
+  ],
+  "tools": [
+    {
+      "name": "build_ad_brief",
+      "description": "Create a structured ecommerce video ad brief (5-line brief, messaging pillars, word budget, platform pacing, and guardrails) locally without an API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Concise product name as spoken in an ad (e.g., \"HydraLoom 40oz Tumbler\")."
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "Optional public product URL used for reference and Sprokl handoff."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "default": "ecommerce product",
+            "description": "Product category (e.g., \"skincare\", \"drinkware\", \"pet supplements\", \"kitchenware\")."
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "1 to 8 concrete, verifiable product features or buyer benefits."
+          },
+          "targetAudience": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240,
+            "description": "Specific buyer segment and context (e.g., \"commuters and desk workers tired of lukewarm water\")."
+          },
+          "painPoint": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 280,
+            "description": "Main frustration or status-quo alternative the buyer currently deals with."
+          },
+          "proofPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "maxItems": 6,
+            "description": "Verifiable proof elements you can actually film or cite (demos, specs, materials, ratings)."
+          },
+          "offer": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Optional verified offer (e.g., \"Free shipping over $50\", \"30-day return window\")."
+          },
+          "pricePoint": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional price display (e.g., \"$38\", \"$29/mo\")."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "meta_reels",
+              "youtube_shorts",
+              "ugc"
+            ],
+            "default": "tiktok",
+            "description": "Primary ad placement platform."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "conversions",
+              "product_launch",
+              "creative_testing",
+              "retargeting"
+            ],
+            "default": "conversions",
+            "description": "Campaign objective."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ugc_casual",
+              "direct_response",
+              "founder_story",
+              "editorial_clean",
+              "skeptic_to_believer"
+            ],
+            "default": "ugc_casual",
+            "description": "Creative tone and delivery style."
+          },
+          "brandGuardrails": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "maxItems": 6,
+            "description": "Optional claims or visual elements to avoid."
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "1:1",
+              "4:5",
+              "16:9"
+            ],
+            "default": "9:16",
+            "description": "Target video or image aspect ratio."
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 60,
+            "default": 22,
+            "description": "Target ad runtime in seconds (15-30s recommended for cold social traffic)."
+          }
+        },
+        "required": [
+          "productName",
+          "sellingPoints",
+          "targetAudience"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "generate_marketing_angles",
+      "description": "Generate 2-5 contrasting ecommerce creative angles (Problem-Solution, Mechanism Demo, Comparison, Social Proof, Offer) tailored to your product and platform.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Concise product name as spoken in an ad (e.g., \"HydraLoom 40oz Tumbler\")."
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "Optional public product URL used for reference and Sprokl handoff."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "default": "ecommerce product",
+            "description": "Product category (e.g., \"skincare\", \"drinkware\", \"pet supplements\", \"kitchenware\")."
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "1 to 8 concrete, verifiable product features or buyer benefits."
+          },
+          "targetAudience": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240,
+            "description": "Specific buyer segment and context (e.g., \"commuters and desk workers tired of lukewarm water\")."
+          },
+          "painPoint": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 280,
+            "description": "Main frustration or status-quo alternative the buyer currently deals with."
+          },
+          "proofPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "maxItems": 6,
+            "description": "Verifiable proof elements you can actually film or cite (demos, specs, materials, ratings)."
+          },
+          "offer": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Optional verified offer (e.g., \"Free shipping over $50\", \"30-day return window\")."
+          },
+          "pricePoint": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional price display (e.g., \"$38\", \"$29/mo\")."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "meta_reels",
+              "youtube_shorts",
+              "ugc"
+            ],
+            "default": "tiktok",
+            "description": "Primary ad placement platform."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "conversions",
+              "product_launch",
+              "creative_testing",
+              "retargeting"
+            ],
+            "default": "conversions",
+            "description": "Campaign objective."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ugc_casual",
+              "direct_response",
+              "founder_story",
+              "editorial_clean",
+              "skeptic_to_believer"
+            ],
+            "default": "ugc_casual",
+            "description": "Creative tone and delivery style."
+          },
+          "brandGuardrails": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "maxItems": 6,
+            "description": "Optional claims or visual elements to avoid."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5,
+            "default": 4,
+            "description": "Number of distinct marketing angles to generate (2 to 5)."
+          },
+          "focusTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "problem_solution",
+                "comparison",
+                "mechanism_demo",
+                "social_proof",
+                "offer_urgency"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "description": "Optional subset of angle archetypes to prioritize."
+          }
+        },
+        "required": [
+          "productName",
+          "sellingPoints",
+          "targetAudience"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "generate_video_hooks",
+      "description": "Generate 3-10 thumb-stopping 0-3 second short-form video hooks with spoken line, visual action, and on-screen caption text for TikTok, Meta Reels, YouTube Shorts, or UGC.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Concise product name as spoken in an ad (e.g., \"HydraLoom 40oz Tumbler\")."
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "Optional public product URL used for reference and Sprokl handoff."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "default": "ecommerce product",
+            "description": "Product category (e.g., \"skincare\", \"drinkware\", \"pet supplements\", \"kitchenware\")."
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "1 to 8 concrete, verifiable product features or buyer benefits."
+          },
+          "targetAudience": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240,
+            "description": "Specific buyer segment and context (e.g., \"commuters and desk workers tired of lukewarm water\")."
+          },
+          "painPoint": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 280,
+            "description": "Main frustration or status-quo alternative the buyer currently deals with."
+          },
+          "proofPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "maxItems": 6,
+            "description": "Verifiable proof elements you can actually film or cite (demos, specs, materials, ratings)."
+          },
+          "offer": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Optional verified offer (e.g., \"Free shipping over $50\", \"30-day return window\")."
+          },
+          "pricePoint": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional price display (e.g., \"$38\", \"$29/mo\")."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "meta_reels",
+              "youtube_shorts",
+              "ugc"
+            ],
+            "default": "tiktok",
+            "description": "Primary ad placement platform."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "conversions",
+              "product_launch",
+              "creative_testing",
+              "retargeting"
+            ],
+            "default": "conversions",
+            "description": "Campaign objective."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ugc_casual",
+              "direct_response",
+              "founder_story",
+              "editorial_clean",
+              "skeptic_to_believer"
+            ],
+            "default": "ugc_casual",
+            "description": "Creative tone and delivery style."
+          },
+          "brandGuardrails": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "maxItems": 6,
+            "description": "Optional claims or visual elements to avoid."
+          },
+          "angleName": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Optional marketing angle to anchor the hooks around."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 10,
+            "default": 6,
+            "description": "Number of 3-second hooks to generate (3 to 10)."
+          }
+        },
+        "required": [
+          "productName",
+          "sellingPoints",
+          "targetAudience"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "write_ad_script",
+      "description": "Draft a timestamped beat-by-beat short-form video ad script (Hook, Problem, Proof, Secondary Benefit, CTA) with spoken copy, on-screen text, visual direction, and word budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Concise product name as spoken in an ad (e.g., \"HydraLoom 40oz Tumbler\")."
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "Optional public product URL used for reference and Sprokl handoff."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "default": "ecommerce product",
+            "description": "Product category (e.g., \"skincare\", \"drinkware\", \"pet supplements\", \"kitchenware\")."
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "1 to 8 concrete, verifiable product features or buyer benefits."
+          },
+          "targetAudience": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240,
+            "description": "Specific buyer segment and context (e.g., \"commuters and desk workers tired of lukewarm water\")."
+          },
+          "painPoint": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 280,
+            "description": "Main frustration or status-quo alternative the buyer currently deals with."
+          },
+          "proofPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "maxItems": 6,
+            "description": "Verifiable proof elements you can actually film or cite (demos, specs, materials, ratings)."
+          },
+          "offer": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Optional verified offer (e.g., \"Free shipping over $50\", \"30-day return window\")."
+          },
+          "pricePoint": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional price display (e.g., \"$38\", \"$29/mo\")."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "meta_reels",
+              "youtube_shorts",
+              "ugc"
+            ],
+            "default": "tiktok",
+            "description": "Primary ad placement platform."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "conversions",
+              "product_launch",
+              "creative_testing",
+              "retargeting"
+            ],
+            "default": "conversions",
+            "description": "Campaign objective."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ugc_casual",
+              "direct_response",
+              "founder_story",
+              "editorial_clean",
+              "skeptic_to_believer"
+            ],
+            "default": "ugc_casual",
+            "description": "Creative tone and delivery style."
+          },
+          "brandGuardrails": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "maxItems": 6,
+            "description": "Optional claims or visual elements to avoid."
+          },
+          "angleType": {
+            "type": "string",
+            "enum": [
+              "problem_solution",
+              "comparison",
+              "mechanism_demo",
+              "social_proof",
+              "offer_urgency"
+            ],
+            "default": "problem_solution",
+            "description": "Angle framework to structure the script."
+          },
+          "selectedHook": {
+            "type": "string",
+            "maxLength": 280,
+            "description": "Optional pre-chosen opening hook line to lock into Beat 1."
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 12,
+            "maximum": 45,
+            "default": 22,
+            "description": "Target script length in seconds (calculates exact beat timing and word budget)."
+          },
+          "ctaText": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Optional custom call to action for the closing beat."
+          }
+        },
+        "required": [
+          "productName",
+          "sellingPoints",
+          "targetAudience"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "plan_creative_variations",
+      "description": "Build a disciplined single-variable creative testing matrix (Control vs. Challengers across Hook, Angle, or Visual Format) for paid social scaling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Concise product name as spoken in an ad (e.g., \"HydraLoom 40oz Tumbler\")."
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "Optional public product URL used for reference and Sprokl handoff."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "default": "ecommerce product",
+            "description": "Product category (e.g., \"skincare\", \"drinkware\", \"pet supplements\", \"kitchenware\")."
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "1 to 8 concrete, verifiable product features or buyer benefits."
+          },
+          "targetAudience": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240,
+            "description": "Specific buyer segment and context (e.g., \"commuters and desk workers tired of lukewarm water\")."
+          },
+          "painPoint": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 280,
+            "description": "Main frustration or status-quo alternative the buyer currently deals with."
+          },
+          "proofPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 240
+            },
+            "maxItems": 6,
+            "description": "Verifiable proof elements you can actually film or cite (demos, specs, materials, ratings)."
+          },
+          "offer": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Optional verified offer (e.g., \"Free shipping over $50\", \"30-day return window\")."
+          },
+          "pricePoint": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional price display (e.g., \"$38\", \"$29/mo\")."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "meta_reels",
+              "youtube_shorts",
+              "ugc"
+            ],
+            "default": "tiktok",
+            "description": "Primary ad placement platform."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "conversions",
+              "product_launch",
+              "creative_testing",
+              "retargeting"
+            ],
+            "default": "conversions",
+            "description": "Campaign objective."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ugc_casual",
+              "direct_response",
+              "founder_story",
+              "editorial_clean",
+              "skeptic_to_believer"
+            ],
+            "default": "ugc_casual",
+            "description": "Creative tone and delivery style."
+          },
+          "brandGuardrails": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "maxItems": 6,
+            "description": "Optional claims or visual elements to avoid."
+          },
+          "variantCount": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 12,
+            "default": 6,
+            "description": "Number of testable ad variations to map in the matrix (3 to 12)."
+          },
+          "primaryVariable": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "angle",
+              "format"
+            ],
+            "default": "hook",
+            "description": "Primary variable to isolate first for clean creative testing."
+          },
+          "aspectRatios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "9:16",
+                "1:1",
+                "4:5",
+                "16:9"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "default": [
+              "9:16"
+            ],
+            "description": "Target aspect ratios for test variants."
+          }
+        },
+        "required": [
+          "productName",
+          "sellingPoints",
+          "targetAudience"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "review_ad_compliance",
+      "description": "Scan ad scripts or hooks for common Meta, TikTok, and YouTube ecommerce policy risks (medical claims, personal attributes, absolute guarantees, fake urgency, before/after framing) with safer rewrites.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scriptText": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 6000,
+            "description": "Full ad script, hook lines, or ad copy to audit for Meta and TikTok policy risks."
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "meta",
+                "tiktok",
+                "youtube"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "default": [
+              "meta",
+              "tiktok"
+            ],
+            "description": "Ad networks whose policies should be checked."
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80,
+            "default": "ecommerce",
+            "description": "Product vertical (skincare, wellness, supplements, apparel, etc.) for stricter checks."
+          },
+          "hasBeforeAfterVisual": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true if the planned visuals include side-by-side before/after imagery."
+          }
+        },
+        "required": [
+          "scriptText"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "export_to_sprokl",
+      "description": "Package your finalized brief, angle, hook, and script into a ready-to-paste handoff payload and direct links for Sprokl (URL to Video, Ad Clone, Product Images, or Free Ad Script Generator).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string",
+            "enum": [
+              "url_to_video",
+              "ad_clone",
+              "product_images",
+              "ad_script_generator"
+            ],
+            "default": "url_to_video",
+            "description": "Target Sprokl workflow: url_to_video, ad_clone, product_images, or ad_script_generator."
+          },
+          "productName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "Product name."
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "Optional public product page URL."
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "Core selling points."
+          },
+          "targetAudience": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 240,
+            "description": "Target buyer segment."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "meta_reels",
+              "youtube_shorts",
+              "ugc"
+            ],
+            "default": "tiktok",
+            "description": "Primary ad placement platform."
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "1:1",
+              "4:5",
+              "16:9"
+            ],
+            "default": "9:16",
+            "description": "Target output ratio."
+          },
+          "selectedAngle": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Chosen angle label."
+          },
+          "selectedHook": {
+            "type": "string",
+            "maxLength": 320,
+            "description": "Chosen 3-second hook."
+          },
+          "scriptText": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Optional finalized voiceover script."
+          },
+          "imageTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "hero",
+                "detail",
+                "lifestyle",
+                "material",
+                "how_to_use",
+                "brand_closing"
+              ]
+            },
+            "maxItems": 6,
+            "description": "Optional shot types when targeting product_images workflow."
+          }
+        },
+        "required": [
+          "productName",
+          "sellingPoints"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "0.1.0"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sprokl-creative": {
+      "command": "npx",
+      "args": ["-y", "sprokl-creative-mcp"]
+    }
+  }
+}
