@@ -5,6 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/getsprokl/sprokl-creative-mcp)
 [![getsprokl/sprokl-creative-mcp MCP server](https://glama.ai/mcp/servers/getsprokl/sprokl-creative-mcp/badges/score.svg)](https://glama.ai/mcp/servers/getsprokl/sprokl-creative-mcp)
 
 Official setup page & video production workspace: **[https://getsprokl.com/mcp](https://getsprokl.com/mcp)**  
