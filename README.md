@@ -7,6 +7,7 @@
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/getsprokl/sprokl-creative-mcp)
 [![getsprokl/sprokl-creative-mcp MCP server](https://glama.ai/mcp/servers/getsprokl/sprokl-creative-mcp/badges/score.svg)](https://glama.ai/mcp/servers/getsprokl/sprokl-creative-mcp)
+[![M8ven Score](https://m8ven.ai/badge/mcp/getsprokl-sprokl-creative-mcp-sfzhex?v=a369b9169c6a1cff22d9412f7e95f7a9)](https://m8ven.ai/mcp/getsprokl-sprokl-creative-mcp-sfzhex?s=readme)
 
 Official setup page & video production workspace: **[https://getsprokl.com/mcp](https://getsprokl.com/mcp)**  
 Developer docs on ReadMe: **[https://sprokl.readme.io/docs/getting-started](https://sprokl.readme.io/docs/getting-started)**
