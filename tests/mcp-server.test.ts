@@ -41,6 +41,17 @@ describe('sprokl-creative-mcp protocol end-to-end', () => {
       'review_ad_compliance',
       'write_ad_script',
     ]);
+    for (const tool of toolsRes.tools) {
+      expect(tool.description?.length).toBeGreaterThan(20);
+      expect(tool.inputSchema.type).toBe('object');
+      expect(Object.keys(tool.inputSchema.properties ?? {}).length).toBeGreaterThan(0);
+      expect(tool.annotations).toMatchObject({
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      });
+    }
     expect(promptsRes.prompts.map((p) => p.name).sort()).toEqual([
       'audit-and-fix-ad-script',
       'plan-tiktok-ad-campaign',
@@ -139,5 +150,15 @@ describe('sprokl-creative-mcp protocol end-to-end', () => {
 
     const resource = await client.readResource({ uri: 'sprokl://guides/workflow' });
     expect((resource.contents[0] as { text: string }).text).toContain('https://getsprokl.com');
+  });
+
+  it('rejects invalid tool inputs via inputSchema validation', async () => {
+    const res = await client.callTool({
+      name: 'review_ad_compliance',
+      arguments: {
+        scriptText: 'too short',
+      },
+    });
+    expect(res.isError).toBe(true);
   });
 });
